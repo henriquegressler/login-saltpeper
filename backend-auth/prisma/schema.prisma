@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  id            String         @id @default(uuid())
+  nome          String         @db.VarChar(255)
+  cpf           String         @unique @db.VarChar(11)
+  email         String         @unique @db.VarChar(255)
+  login         String         @unique @db.VarChar(50)
+  password_hash String         @db.VarChar(255)
+  created_at    DateTime       @default(now())
+  profiles      UserProfile[]
+
+  @@map("users")
+}
+
+model Profile {
+  id          String         @id @default(uuid())
+  name        String         @unique @db.VarChar(50)
+  description String?        @db.VarChar(255)
+  created_at  DateTime       @default(now())
+  users       UserProfile[]
+
+  @@map("profiles")
+}
+
+model UserProfile {
+  user_id     String
+  profile_id  String
+  assigned_at DateTime @default(now())
+
+  user        User    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  profile     Profile @relation(fields: [profile_id], references: [id], onDelete: Cascade)
+
+  @@id([user_id, profile_id])
+  @@map("user_profiles")
+}

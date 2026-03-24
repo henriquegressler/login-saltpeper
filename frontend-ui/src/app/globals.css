@@ -1,0 +1,21 @@
+/* Bootstrap styles are primarily managed via BootstrapClientProvider.tsx */
+
+:root {
+  --bs-body-font-family: var(--font-geist-sans), Arial, sans-serif;
+  --bs-body-font-size: 1rem;
+}
+
+[data-bs-theme='dark'] {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+[data-bs-theme='light'] {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+body {
+  transition: background-color 0.2s ease, color 0.2s ease;
+  min-height: 100vh;
+}

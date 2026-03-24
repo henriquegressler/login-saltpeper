@@ -1,0 +1,8 @@
+# Ignorando o diretório de agentes do sistema
+.agent/
+
+# Outros arquivos comuns de IDEs e sistemas operacionais a evitar na raiz
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
